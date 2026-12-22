@@ -10,8 +10,9 @@
 ○○市のみらい議会を作りたいです。
 次の教材を、要約せずに全部読んでください。
 https://github.com/tomato-hida/kyozai
+README にある「AI が字のまま読むための URL」も、全部開いて読んでください。
 読んだら、まず全体の流れを、専門用語を使わずに説明してください。
-そのあと、手順1から、一つずつ案内してください。
+そのあと、私の使っている AI と環境に合う始め方を選んで、一つずつ案内してください。
 ```
 
 ## 入っている教材
@@ -24,7 +25,7 @@ https://github.com/tomato-hida/kyozai
 
 ## AI が字のまま読むための URL
 
-`mirai-gikai/` の7つです。上から順に、全部読んでください。
+`mirai-gikai/` の8つです。上から順に、全部読んでください。
 
 ```text
 https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/README.md
@@ -34,6 +35,7 @@ https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/03-setup-s
 https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/04-checks.md
 https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/05-roles.md
 https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/06-first-session.md
+https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/07-box-ai.md
 ```
 
 ## 利用の条件
