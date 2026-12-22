@@ -20,6 +20,7 @@ README にある「AI が字のまま読むための URL」も、全部開いて
 
 AI が読めないときは、all-in-one.md を開いて、全部コピーして貼ってください。
 https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/all-in-one.md
+9つを読めていない AI は、流れや進め方を作らずに、これを貼ってもらってください。
 
 ## 入っている教材
 
