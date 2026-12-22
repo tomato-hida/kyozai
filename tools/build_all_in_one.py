@@ -38,6 +38,8 @@ def plain_link(m):
     text, target = m.group(1), m.group(2)
     if re.match(r"https?://", target):
         return m.group(0)
+    if not target.strip():
+        return m.group(0)  # 「[ ]( )」という形の説明。リンクではない
     if target == "../README.md":
         return f"{text}（{REPO}）"
     name = target.split("#")[0]
