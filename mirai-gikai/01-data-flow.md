@@ -54,6 +54,8 @@
 
 ## 高山版の実際の置き場所
 
+原本データと下書きもリポジトリの中にある。これから作る人には、外に置く形を勧める（[02-placement.md](02-placement.md)）。
+
 | 工程 | 主なファイル |
 |---|---|
 | ② | `takayama/scripts/split_kaigiroku.py`（本会議）、`split_iinkai.py`（委員会）→ `takayama/sources/` |
