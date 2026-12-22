@@ -18,6 +18,11 @@ README にある「AI が字のまま読むための URL」も、全部開いて
 決まったら、一つずつ案内してください。
 ```
 
+AI が「URL を開けません」と言ったら、all-in-one.md を開いて、中身を全部コピーして貼るか、ファイルを添付してください。下の9つを1つにまとめたものです。
+
+- 字だけの画面（全部コピーするとき）：https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/all-in-one.md
+- GitHub の画面（ファイルを保存するとき）：https://github.com/tomato-hida/kyozai/blob/main/mirai-gikai/all-in-one.md
+
 ## 入っている教材
 
 | フォルダ | 何を作るか |
