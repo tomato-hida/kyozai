@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>みらい議会の作り方（上級編）の図</title>
+<meta name="description" content="議会の記録を読みやすく並べたサイトの作り方を、4つの図で見るページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#26323c;
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+  line-height:1.65;font-size:16px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+.wrap{max-width:920px;margin:0 auto;padding:28px 22px 64px}
+.doc{margin-bottom:88px}
+.doc:last-child{margin-bottom:0}
+.doc-title{font-size:clamp(21px,4.6vw,28px);font-weight:700;line-height:1.4;margin:0}
+.doc-title .sub{margin-left:.7em}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 14px;color:#5f7182;font-size:13.5px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:17px;height:17px;border-radius:4px;border:1.5px solid;flex:none;background:#fff}
+.sw.ai{background:#e2f1e4;border-color:#8fbc9b}
+.sw.tool{background:#fdf3d3;border-color:#dfc26a}
+.sw.cloud{background:#e4eef9;border-color:#9dbfdd}
+.sw.own{border-color:#b6c3cf}
+
+.proc{border-top:1.5px solid #c3d0db;padding:18px 0 30px}
+.proc h2{font-size:clamp(19px,4vw,24px);font-weight:700;margin:0 0 22px;line-height:1.45}
+.proc h2 .no{margin-right:1em}
+.desc{color:#5f7182;font-size:15px;margin:20px 0 0}
+.note{color:#5f7182;font-size:15px;margin:18px 0 0}
+
+.diagram{max-width:780px;margin:0 auto}
+.box{border:1.5px solid #b6c3cf;border-radius:12px;padding:13px 18px;text-align:center;background:#fff}
+.box b{display:block;font-size:16.5px;font-weight:700;line-height:1.5}
+.box small{display:block;color:#687887;font-size:13.5px;margin-top:2px;line-height:1.55}
+.box.ai{background:#e2f1e4;border-color:#8fbc9b}
+.box.tool{background:#fdf3d3;border-color:#dfc26a}
+.box.cloud{background:#e4eef9;border-color:#9dbfdd}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.frame{border:1.5px solid #b6c3cf;border-radius:12px;padding:8px}
+.frame .pair{gap:8px}
+
+/* arrows */
+.arr{height:28px;position:relative}
+.arr::before{content:"";position:absolute;left:50%;top:0;bottom:7px;width:0;border-left:1.5px solid #7d93a6}
+.arr::after{content:"";position:absolute;left:calc(50% - 5px);bottom:1px;
+  border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #7d93a6}
+.arr.up::before{top:7px;bottom:0}
+.arr.up::after{bottom:auto;top:1px;border-top:none;border-bottom:7px solid #7d93a6}
+.arr-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.arr-label{display:flex;align-items:center;justify-content:center;gap:10px;height:34px;color:#5f7182;font-size:13.5px}
+.arr-label .arr{height:34px;flex:none;width:12px}
+.arr-pair{display:flex;justify-content:center;gap:26px}
+.arr-pair .arr{width:12px}
+.arr-pair .arr::before{left:50%}
+.arr-pair .arr::after{left:calc(50% - 5px)}
+
+/* 工程④ branch + loop */
+.branch-labels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.branch-labels .arr-label{justify-content:center}
+.loop-wrap{position:relative;padding-right:124px}
+.loop-line{position:absolute;right:8px;top:32.5%;bottom:9%;width:116px;
+  border-top:1.5px solid #7d93a6;border-right:1.5px solid #7d93a6;border-bottom:1.5px solid #7d93a6;
+  border-radius:0 8px 8px 0}
+.loop-line::before{content:"";position:absolute;left:-1px;top:-5.5px;
+  border-top:5px solid transparent;border-bottom:5px solid transparent;border-right:8px solid #7d93a6}
+.loop-label{position:absolute;right:34px;top:52%;transform:translateY(-50%);
+  color:#5f7182;font-size:12.5px;white-space:nowrap;background:#fff;padding:2px 0}
+.right-col{width:calc(50% - 7px);margin-left:auto}
+
+/* 工程⑤ side box */
+.side-grid{position:relative;display:grid;grid-template-columns:1fr 230px;gap:0 56px;align-items:center}
+.side-main{min-width:0}
+.side-box{position:relative}
+.side-box .arr{display:none}
+.conn{position:absolute;left:calc(100% - 286px);width:143px;pointer-events:none}
+.conn-top{top:13.5%;height:23%;border-top:1.5px solid #7d93a6;border-right:1.5px solid #7d93a6;border-radius:0 8px 0 0}
+.conn-top::after{content:"";position:absolute;right:-6px;bottom:-1px;
+  border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid #7d93a6}
+.conn-bottom{bottom:13.5%;height:23%;border-bottom:1.5px solid #7d93a6;border-right:1.5px solid #7d93a6;border-radius:0 0 8px 0}
+.conn-bottom::after{content:"";position:absolute;right:-6px;top:-1px;
+  border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid #7d93a6}
+@media(max-width:640px){
+  .side-grid{grid-template-columns:1fr;gap:0}
+  .side-box{margin-top:28px}
+  .conn{display:none}
+  .side-box .arr{display:block;position:absolute;left:50%;top:-28px;height:28px;width:12px;transform:translateX(-50%)}
+}
+
+/* 工程⑥ two columns */
+.cols6{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0 72px}
+.col-head{text-align:center;font-weight:700;font-size:15.5px;margin:2px 0 4px}
+.col-head .arr{height:22px}
+.judge-line{position:absolute;left:50%;top:101px;bottom:38px;width:0;
+  border-left:1.5px solid #7d93a6;pointer-events:none}
+.judge-line::before{content:"";position:absolute;top:-1.5px;left:0;width:36px;
+  border-top:1.5px solid #7d93a6}
+.judge-line::after{content:"";position:absolute;bottom:-1.5px;right:0;width:36px;
+  border-bottom:1.5px solid #7d93a6}
+.judge-tip{position:absolute;left:calc(50% + 28px);top:95.5px;pointer-events:none;
+  border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid #7d93a6}
+.judge-label{position:absolute;left:50%;transform:translateX(-50%);bottom:56px;color:#5f7182;font-size:13.5px;
+  background:#fff;padding:2px 4px;white-space:nowrap}
+@media(max-width:640px){
+  .cols6{grid-template-columns:1fr;gap:0}
+  .judge-line,.judge-tip{display:none}
+  .judge-label{display:none}
+  .col6-right{margin-top:8px}
+}
+
+/* どこに何を置くか tiers */
+.tier{border:1.5px solid #b6c3cf;border-radius:14px;padding:16px 18px 18px}
+.tier>h3{text-align:center;font-size:19px;font-weight:700;margin:0 0 14px}
+.tier .pair{gap:12px}
+.tier .box{padding:12px 14px}
+.tier .wide{margin-top:12px}
+.about{overflow-wrap:anywhere}
+.consult{display:flex;align-items:stretch;gap:0}
+.consult .box{flex:1;display:flex;flex-direction:column;justify-content:center}
+.consult-arrow{flex:none;width:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#5f7182;font-size:13.5px;gap:2px}
+.consult-arrow .harr{width:100%;height:14px;position:relative}
+.consult-arrow .harr::before{content:"";position:absolute;left:8px;right:8px;top:50%;border-top:1.5px solid #7d93a6}
+.consult-arrow .harr::after{content:"";position:absolute;top:calc(50% - 5px);left:0;
+  border-top:5px solid transparent;border-bottom:5px solid transparent;border-right:8px solid #7d93a6}
+.consult-arrow .harr .tip{position:absolute;top:calc(50% - 5px);right:0;
+  border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid #7d93a6}
+@media(max-width:640px){
+  .consult{flex-direction:column}
+  .consult-arrow{width:auto;height:52px}
+  .consult-arrow .harr{width:14px;height:100%}
+  .consult-arrow .harr::before{left:50%;right:auto;top:8px;bottom:8px;border-top:none;border-left:1.5px solid #7d93a6}
+  .consult-arrow .harr::after{left:calc(50% - 5px);top:0;border-right:5px solid transparent;border-left:5px solid transparent;border-bottom:8px solid #7d93a6;border-top:none}
+  .consult-arrow .harr .tip{left:calc(50% - 5px);right:auto;top:auto;bottom:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid #7d93a6;border-bottom:none}
+  .tier .pair{grid-template-columns:1fr}
+  .pair{grid-template-columns:1fr}
+  .branch-labels{grid-template-columns:1fr 1fr}
+  .right-col{width:100%}
+  .loop-wrap{padding-right:44px}
+  .loop-line{width:36px}
+  .loop-label{writing-mode:vertical-rl;right:14px}
+}
+
+/* 用意していく順番 */
+.step{border-top:1.5px solid #c3d0db;padding:18px 0 30px}
+.step h2{font-size:clamp(19px,4vw,24px);font-weight:700;margin:0 0 22px;line-height:1.45}
+.step h2 .no{margin-right:1em}
+.roles{border:1.5px solid #b6c3cf;margin-top:4px}
+.role-row{display:grid;grid-template-columns:230px 1fr}
+.role-row+.role-row{border-top:1.5px solid #b6c3cf}
+.role-name{display:flex;align-items:center;justify-content:center;text-align:center;
+  font-weight:700;font-size:16.5px;padding:22px 14px;border-right:1.5px solid #b6c3cf}
+.role-name.ai{background:#e2f1e4}
+.role-body{padding:20px 24px;font-size:15.5px;line-height:1.8}
+.role-body p{margin:0}
+.roles-title{font-size:20px;font-weight:700;margin:0 0 16px}
+@media(max-width:640px){
+  .role-row{grid-template-columns:1fr}
+  .role-name{border-right:none;border-bottom:1.5px solid #b6c3cf;padding:12px}
+  .role-body{padding:14px 18px}
+}
+@media(max-width:640px){
+  .doc-title .sub{display:block;margin-left:0}
+}
+.box b,.box small{text-wrap:balance;word-break:auto-phrase}
+@media(max-width:640px){
+  .arr-row .arr-label{height:56px;font-size:12px;line-height:1.35;gap:6px}
+  .arr-row .arr-label .arr{height:56px}
+}
+/* このページについて・目次 */
+.about{display:flex;flex-wrap:wrap;gap:2px 20px;color:#5f7182;font-size:13.5px;margin:0 0 8px}
+.about a,.toc a{color:#2f6690}
+.toc{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14.5px;margin:0 0 40px}
+.doc{scroll-margin-top:16px}
+
+/* 進め方は3つ */
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px}
+.way{display:grid;grid-row:span 8;grid-template-rows:subgrid}
+.way .box{display:flex;flex-direction:column;justify-content:center;padding:13px 12px}
+.way .result{border-width:3px}
+@media(max-width:640px){
+  .ways{grid-template-columns:1fr}
+  .way{display:block;grid-row:auto}
+  .way+.way{border-top:1.5px solid #c3d0db;margin-top:26px;padding-top:26px}
+  .way+.way>.arr:first-child{display:none}
+}
+@media print{
+  .wrap{max-width:none}
+  .doc{page-break-before:always}
+  .doc:first-child{page-break-before:auto}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="about"><span>AI に読ませる教材：<a href="https://github.com/tomato-hida/kyozai">github.com/tomato-hida/kyozai</a></span><span>作った人：とまと</span><span>利用の条件：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span></p>
+<nav class="toc" aria-label="目次"><a href="#flow">データの流れ</a><a href="#place">どこに何を置くか</a><a href="#ways">進め方は3つ</a><a href="#steps">用意していく順番</a></nav>
+
+<!-- データの流れ -->
+<section class="doc" id="flow" aria-label="データの流れ">
+  <h1 class="doc-title">みらい議会の作り方（上級編）<span class="sub">データの流れ</span></h1>
+  <div class="legend">
+    <span><i class="sw ai"></i>AI</span>
+    <span><i class="sw tool"></i>道具</span>
+    <span><i class="sw cloud"></i>インターネット上（クラウド）</span>
+    <span><i class="sw own"></i>自分のパソコン・人など</span>
+  </div>
+
+  <div class="proc">
+    <h2><span class="no">工程①</span>原本データの取得</h2>
+    <div class="diagram">
+      <div class="box"><b>あなたの自治体の公式サイト・会議録検索システム</b><small>議案・質問・答弁・委員会審査などの原本資料</small></div>
+      <div class="arr"></div>
+      <div class="pair">
+        <div class="box"><b>人</b><small>会議録と委員会記録を、ブラウザで開いて保存</small></div>
+        <div class="box ai"><b>書くAI（Claude Code）</b><small>市のページにあるPDFを、間をあけて保存<br>（人が保存してもよい）</small></div>
+      </div>
+      <div class="arr"></div>
+      <div class="box"><b>原本データ（自分のパソコン）</b><small>例：C:\DEV\gikai\sources\</small></div>
+    </div>
+    <p class="desc">もとの資料を集めて、自分のパソコンに保存する。原本は、あとから変えない。</p>
+  </div>
+
+  <div class="proc">
+    <h2><span class="no">工程②</span>原本データの切り分け</h2>
+    <div class="diagram">
+      <div class="box"><b>原本データ（自分のパソコン）</b></div>
+      <div class="arr"></div>
+      <div class="frame"><div class="pair">
+        <div class="box ai"><b>書くAI（Claude Code）</b><small>ファイル名をそろえ、道具を動かす</small></div>
+        <div class="box tool"><b>切り分けの道具（Python）</b><small>発言ごとに分ける</small></div>
+      </div></div>
+      <div class="arr"></div>
+      <div class="box"><b>加工済みデータ（自分のパソコン）</b><small>例：C:\DEV\gikai\work\</small></div>
+    </div>
+    <p class="desc">発言ごとに分けるだけで、字は変えない。つなぎ直すと、原本と一字も違わない。</p>
+  </div>
+
+  <div class="proc">
+    <h2><span class="no">工程③</span>データを欄に分けて整理・要約</h2>
+    <div class="diagram">
+      <div class="box"><b>加工済みデータ（自分のパソコン）</b></div>
+      <div class="arr"></div>
+      <div class="box ai"><b>書くAI（Claude Code）</b><small>要約し、欄に分けて整理<br>もとにした行番号か、出典を書き添える</small></div>
+      <div class="arr"></div>
+      <div class="box"><b>議案・質問・答弁・委員会審査の下書き</b><small>自分のパソコン</small></div>
+    </div>
+    <p class="desc">次の工程でもとの記録と照らし合わせられるよう、行番号（議案は、出典の資料）を付けておく。</p>
+  </div>
+
+  <div class="proc">
+    <h2><span class="no">工程④</span>検証・修正</h2>
+    <div class="diagram loop-wrap">
+      <div class="pair">
+        <div class="box"><b>加工済みデータ</b><small>自分のパソコン</small></div>
+        <div class="box"><b>下書き</b><small>自分のパソコン</small></div>
+      </div>
+      <div class="arr"></div>
+      <div class="box tool"><b>照合の道具（Python）</b><small>① 引用・数字・行番号を、機械で照合</small></div>
+      <div class="arr"></div>
+      <div class="box ai"><b>読み直すAI（Codexなど。書くAIとは別の会社のもの）</b><small>② 記録と下書きを読み比べて検証</small></div>
+      <div class="branch-labels">
+        <div class="arr-label"><span class="arr"></span>問題なし</div>
+        <div class="arr-label"><span class="arr"></span>問題あり</div>
+      </div>
+      <div class="pair">
+        <div class="box"><b>検証済みデータ</b><small>自分のパソコン</small></div>
+        <div class="box"><b>迷った所は人が決める</b><small>相談するAIと話して決めてもよい</small></div>
+      </div>
+      <div class="right-col">
+        <div class="arr"></div>
+        <div class="box ai"><b>書くAI（Claude Code）</b><small>下書きを修正する</small></div>
+      </div>
+      <div class="loop-line" aria-hidden="true"></div>
+      <div class="loop-label">再照合・再検証</div>
+    </div>
+    <p class="desc">書いたAIに、自分の答え合わせをさせない。直したら、照合からやり直す。</p>
+  </div>
+
+  <div class="proc">
+    <h2><span class="no">工程⑤</span>データベースに入れる形に変える</h2>
+    <div class="diagram">
+      <div class="side-grid">
+        <div class="side-main">
+          <div class="box"><b>検証済みデータ（自分のパソコン）</b><small>議案・質問・答弁・委員会審査</small></div>
+          <div class="arr"></div>
+          <div class="box tool"><b>変換の道具</b><small>1つのファイルにまとめる（Python）</small></div>
+          <div class="arr"></div>
+          <div class="box"><b>登録用データ（自分のパソコン）</b><small>データベースに入れる形のファイル</small></div>
+        </div>
+        <div class="box tool side-box"><span class="arr" aria-hidden="true"></span><b>照合の道具</b><small>変換前後を照合</small></div>
+        <div class="conn conn-top" aria-hidden="true"></div>
+        <div class="conn conn-bottom" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="desc">ここでは、AIを使わない。道具が形だけを変え、前と後で字が同じかを照合する。</p>
+  </div>
+
+  <div class="proc">
+    <h2><span class="no">工程⑥</span>データベースに入れて画面を確認</h2>
+    <div class="diagram">
+      <div class="box"><b>照合済み登録用データ（自分のパソコン）</b></div>
+      <div class="cols6">
+        <div>
+          <div class="col-head"><div class="arr"></div>① 自分のパソコンで確認</div>
+          <div class="arr"></div>
+          <div class="box tool"><b>入れる道具（pnpm seed）</b></div>
+          <div class="arr"></div>
+          <div class="box"><b>練習用のデータベース（Docker）</b><small>自分のパソコンの中</small></div>
+          <div class="arr"></div>
+          <div class="box tool"><b>照合の道具</b></div>
+          <div class="arr"></div>
+          <div class="box"><b>自分にだけ見える画面（localhost）</b><small>自分のパソコン</small></div>
+          <div class="arr"></div>
+          <div class="box ai"><b>書くAI（Claude Code）</b><small>前と後の全ページを比べる</small></div>
+          <div class="arr"></div>
+          <div class="box"><b>人が画面を見る（作る人）</b><small>パソコンとスマートフォンの幅で</small></div>
+          <div class="arr"></div>
+          <div class="box"><b>人が、本番に入れてよいと決める</b><small>「本番に入れてよい」と書く</small></div>
+        </div>
+        <div class="col6-right">
+          <div class="col-head"><div class="arr"></div>② 人が決めたあと、本番へ</div>
+          <div class="arr"></div>
+          <div class="box tool"><b>入れる道具</b><small>前に戻せるようにしてから入れる</small></div>
+          <div class="arr"></div>
+          <div class="box cloud"><b>本番のデータベース<br>（Supabaseなど）</b><small>インターネット上</small></div>
+          <div class="arr"></div>
+          <div class="box tool"><b>照合の道具</b></div>
+          <div class="arr"></div>
+          <div class="box tool"><b>覚えた中身を消す</b><small>サイトが覚えている前の中身を、1回消す</small></div>
+          <div class="arr"></div>
+          <div class="box cloud"><b>サイトを出す所（Vercel）</b><small>公開画面</small></div>
+          <div class="arr"></div>
+          <div class="box ai"><b>書くAI（Claude Code）</b><small>約30ページを抜き取って確認</small></div>
+        </div>
+        <div class="judge-line" aria-hidden="true"></div>
+        <div class="judge-tip" aria-hidden="true"></div>
+        <div class="judge-label">人の判断</div>
+      </div>
+    </div>
+    <p class="desc">練習用と本番に、同じ登録用データを入れる。入れたあとは、どちらも毎回照合する。</p>
+  </div>
+
+  <div class="proc">
+    <h2><span class="no">工程⑦</span>サイトを動かすプログラムの公開</h2>
+    <div class="diagram">
+      <div class="box ai"><b>書くAI（Claude Code）</b><small>プログラムを直す</small></div>
+      <div class="arr"></div>
+      <div class="box"><b>プログラムのフォルダ（自分のパソコン）</b></div>
+      <div class="arr"></div>
+      <div class="box"><b>人が、公開してよいと決める</b><small>「公開してよい」と書く</small></div>
+      <div class="arr"></div>
+      <div class="box cloud"><b>プログラムの置き場所（GitHub）</b><small>フォークしたもの。送ると、だれでも見られる</small></div>
+      <div class="arr"></div>
+      <div class="box cloud"><b>サイトを出す所（Vercel）</b><small>プログラムを受け取り、サイトを出し直す</small></div>
+    </div>
+    <p class="desc">プログラムとデータは、別々の道を通る。データだけを直すときは、プログラムを出し直さなくてよい。</p>
+  </div>
+
+  <div class="proc">
+    <h2><span class="no">工程⑧</span>閲覧者へのサイト表示</h2>
+    <div class="diagram">
+      <div class="box"><b>見る人の画面（ブラウザ）</b><small>みらい議会</small></div>
+      <div class="arr-row">
+        <div class="arr-label">ページを見たいと要求<span class="arr"></span></div>
+        <div class="arr-label"><span class="arr up"></span>ページを届ける</div>
+      </div>
+      <div class="box cloud"><b>サイトを出す所（Vercel）</b><small>プログラムと議会データを使ってページを作る</small></div>
+      <div class="arr-row">
+        <div class="arr-label">先にプログラムを受け取る<span class="arr up"></span></div>
+        <div class="arr-label">議会データを求め、受け取る<span class="arr-pair"><span class="arr"></span><span class="arr up"></span></span></div>
+      </div>
+      <div class="pair">
+        <div class="box cloud"><b>プログラムの置き場所（GitHub）</b><small>インターネット上</small></div>
+        <div class="box cloud"><b>本番のデータベース（Supabaseなど）</b><small>議会データの置き場所</small></div>
+      </div>
+    </div>
+    <p class="desc">サイトを出す所（Vercel）で、プログラムとデータが合わさって、ページになる。</p>
+    <p class="note">※ 道具で字を比べるのは「照合」、AIが読み比べるのは「検証」、人が画面で見るのは「確認」。</p>
+  </div>
+</section>
+
+<!-- どこに何を置くか -->
+<section class="doc" id="place" aria-label="どこに何を置くか">
+  <h1 class="doc-title">みらい議会の作り方（上級編）<span class="sub">どこに何を置くか</span></h1>
+  <div class="legend">
+    <span><i class="sw ai"></i>AI</span>
+    <span><i class="sw tool"></i>道具</span>
+    <span><i class="sw cloud"></i>インターネット上（クラウド）</span>
+    <span><i class="sw own"></i>自分のパソコン・人など</span>
+  </div>
+
+  <div class="tier">
+    <h3>人と、相談するAI</h3>
+    <div class="consult">
+      <div class="box"><b>人（運営者）</b><small>決める・許可する・画面を見る。</small></div>
+      <div class="consult-arrow"><span>相談</span><span class="harr"><span class="tip"></span></span></div>
+      <div class="box ai"><b>相談するAI（Claudeのチャットなど）</b><small>書くAIへの指示を書く。報告を読む。<br>（無くても作れる）</small></div>
+    </div>
+  </div>
+  <div class="arr-label">指示を貼る<span class="arr"></span></div>
+
+  <div class="tier">
+    <h3>自分のパソコンの中に置くもの</h3>
+    <div class="pair">
+      <div class="box ai"><b>書くAI（Claude Code）</b><small>工程①〜⑦</small></div>
+      <div class="box ai"><b>読み直すAI（Codexなど）</b><small>工程④</small></div>
+      <div class="box tool"><b>道具を動かすもの（Python）</b><small>工程②④⑤⑥</small></div>
+      <div class="box tool"><b>入れる道具と画面を動かすもの（Node.js・pnpm）</b><small>工程⑥</small></div>
+      <div class="box tool"><b>練習用のデータベースを動かすもの（Docker Desktop）</b><small>工程⑥</small></div>
+      <div class="box tool"><b>送る道具（Git）</b><small>工程⑦</small></div>
+    </div>
+    <div class="pair wide">
+      <div class="box"><b>プログラムのフォルダ（フォーク）</b><small>GitHubに送る。送ると公開される</small></div>
+      <div class="box"><b>原本データと下書きのフォルダ</b><small>プログラムとは別の所に置く<br>GitHubには送らない</small></div>
+    </div>
+  </div>
+  <div class="arr-row">
+    <div class="arr-label">プログラムを送る<span class="arr"></span></div>
+    <div class="arr-label">データを入れる<span class="arr"></span></div>
+  </div>
+
+  <div class="tier">
+    <h3>インターネット上に用意するもの</h3>
+    <div class="pair">
+      <div class="box cloud"><b>プログラムの置き場所（GitHub）</b><small>工程⑦　フォークのために、手順5から使う</small></div>
+      <div class="box cloud"><b>本番のデータベース（Supabaseなど）</b><small>工程⑥⑧　公開するときに用意する</small></div>
+    </div>
+    <div class="arr-row">
+      <div class="arr-label">プログラムを受け取る<span class="arr"></span></div>
+      <div class="arr-label">データを求め、受け取る<span class="arr-pair"><span class="arr"></span><span class="arr up"></span></span></div>
+    </div>
+    <div class="box cloud"><b>サイトを出す所（Vercel）</b><small>工程⑦⑧　公開するときに用意する</small></div>
+  </div>
+
+  <p class="desc">本番のデータベースとVercelが要るのは、公開するときだけ。それまでは、自分のパソコンの中で作って確かめる。</p>
+</section>
+
+<!-- 進め方は3つ -->
+<section class="doc" id="ways" aria-label="進め方は3つ">
+  <h1 class="doc-title">みらい議会の作り方（上級編）<span class="sub">進め方は3つ</span></h1>
+  <div class="legend">
+    <span><i class="sw ai"></i>AI</span>
+    <span><i class="sw cloud"></i>インターネット上（クラウド）</span>
+    <span><i class="sw own"></i>自分のパソコン・人など</span>
+  </div>
+  <div class="proc">
+    <div class="ways-top">
+      <div class="box"><b>作り始める前に、人が選ぶ</b><small>AIは3つを見せる。自分では選ばない</small></div>
+    </div>
+    <div class="ways">
+      <div class="way">
+        <div class="arr"></div>
+        <div class="box ai"><b>A1　箱の中で一から作る</b><small>早く形にしたい人</small></div>
+        <div class="arr"></div>
+        <div class="box"><b>みらい議会のプログラムは使わない</b><small>記録の加工と確かめも、箱の中</small></div>
+        <div class="arr"></div>
+        <div class="box cloud"><b>箱のサイトとして出す</b></div>
+        <div class="arr"></div>
+        <div class="box result"><b>別のサイト</b><small>名前は、自分で付ける</small></div>
+      </div>
+      <div class="way">
+        <div class="arr"></div>
+        <div class="box ai"><b>A2　箱のAIに、フォークさせて作る</b><small>みらい議会を作りたいが、パソコンに道具を入れたくない人</small></div>
+        <div class="arr"></div>
+        <div class="box"><b>テンプレートをフォークする</b><small>記録の加工と確かめは、箱の中</small></div>
+        <div class="arr"></div>
+        <div class="box cloud"><b>GitHub・Vercel・本番のデータベース</b><small>アカウントと鍵は、人が用意する</small></div>
+        <div class="arr"></div>
+        <div class="box result"><b>みらい議会</b><small>名前やロゴなどの決まりが付く</small></div>
+      </div>
+      <div class="way">
+        <div class="arr"></div>
+        <div class="box"><b>B　自分のパソコンで作る</b><small>記録を長く残し、自分で直していきたい人</small></div>
+        <div class="arr"></div>
+        <div class="box"><b>テンプレートをフォークする</b><small>記録の加工と確かめは、自分のパソコンの中</small></div>
+        <div class="arr"></div>
+        <div class="box cloud"><b>GitHub・Vercel・本番のデータベース</b><small>アカウントと鍵は、人が用意する</small></div>
+        <div class="arr"></div>
+        <div class="box result"><b>みらい議会</b><small>名前やロゴなどの決まりが付く</small></div>
+      </div>
+    </div>
+    <p class="desc">どの進め方でも、記録の確かめ方は同じ。あとから、A1からA2やBへ、A2からBへ移れる。</p>
+    <p class="note">※ 「箱」は、MuseのようなAIが、自分の中に持っている作業場所のこと。箱のAIがGitHubやVercelにつなげるかは、試すまで分からない。</p>
+  </div>
+</section>
+
+<!-- 用意していく順番 -->
+<section class="doc" id="steps" aria-label="用意していく順番">
+  <h1 class="doc-title">みらい議会の作り方（上級編）<span class="sub">用意していく順番</span></h1>
+  <div class="legend">
+    <span><i class="sw own"></i>人がやる</span>
+    <span><i class="sw ai"></i>書くAIに頼む</span>
+  </div>
+  <p class="desc" style="margin:0 0 18px">「B　自分のパソコンで作る」の場合の順番。</p>
+
+  <div class="step">
+    <h2><span class="no">手順1</span>AIを使えるようにする</h2>
+    <div class="diagram">
+      <div class="box"><b>ブラウザでClaudeにアクセスし、アカウントを作る</b><small>ここで「相談するAI」が使える</small></div>
+      <div class="arr"></div>
+      <div class="box"><b>Claudeのアプリをパソコンに入れて、ログインする</b><small>「書くAI（Claude Code）」が使える</small></div>
+      <div class="arr"></div>
+      <div class="box"><b>同じようにChatGPTのアカウントを作る</b><small>「読み直すAI（Codex）」に使う。工程④までにあればよい</small></div>
+    </div>
+    <p class="note">※ 使える量は、プランによって違う。高山版では、どちらも有料プランを使っている。</p>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">手順2</span>教材をAIに読んでもらう</h2>
+    <div class="diagram">
+      <div class="box"><b>教材置き場にある文を、書くAIに貼る</b><small>「○○市」を、自分の自治体に書き換える</small></div>
+      <div class="arr"></div>
+      <div class="box ai"><b>書くAIが全部読み、全体の流れを説明する</b></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">手順3</span>作業用のフォルダを作る</h2>
+    <div class="diagram">
+      <div class="box ai"><b>書くAIが、場所を提案する</b><small>例：C:\DEV\gikai\　短い名前にする</small></div>
+      <div class="arr"></div>
+      <div class="box"><b>人が「よい」と言う</b></div>
+      <div class="arr"></div>
+      <div class="box ai"><b>フォルダを作る</b><small>原本データ・下書き・報告を置く</small></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">手順4</span>調べて、着手を決めてから、道具を入れる</h2>
+    <div class="diagram">
+      <div class="box ai"><b>議会のサイトを調べ、何が作れるかを報告する</b></div>
+      <div class="arr"></div>
+      <div class="box ai"><b>同じ自治体の版が、もう無いかを調べる</b></div>
+      <div class="arr"></div>
+      <div class="box"><b>人が、着手するかどうかを決める</b><small>運営者になることも考えて決める</small></div>
+      <div class="arr"></div>
+      <div class="pair">
+        <div><div class="box ai"><b>Git・Python・Node.js・pnpmなど</b><small>書くAIに頼んで入れてもらう</small></div><div class="arr"></div><div class="box"><b>人が許可を押す</b><small>途中で出る許可を押す</small></div></div>
+        <div><div class="box ai"><b>Docker Desktop</b><small>書くAIに頼んで入れてもらう</small></div><div class="arr"></div><div class="box"><b>人が立ち上げる</b><small>利用の条件に同意する。使うたびに立ち上げる</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">手順5</span>フォークして、見本の画面を自分のパソコンで出す</h2>
+    <div class="diagram">
+      <div class="box"><b>人が、GitHubのアカウントを作り、ログインする</b></div>
+      <div class="arr"></div>
+      <div class="box ai"><b>テンプレートをフォークして、取ってくる</b><small>フォーク：つながりを保った、自分用のコピー</small></div>
+      <div class="arr"></div>
+      <div class="box ai"><b>練習用のデータベースを動かし、見本のデータを入れる</b></div>
+      <div class="arr"></div>
+      <div class="box"><b>人が画面を見る</b><small>自分にだけ見える画面（localhost）</small></div>
+    </div>
+    <p class="desc">フォークは、だれでも見られる。原本データと下書きは入れない。</p>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">手順5のあと</span>会期を1つ、工程①から⑥まで通す</h2>
+    <div class="diagram">
+      <div class="box ai"><b>1周目　議案</b><small>まず3件だけで、画面まで通す</small></div>
+      <div class="arr"></div>
+      <div class="box ai"><b>2周目　一般質問の通告</b></div>
+      <div class="arr"></div>
+      <div class="box ai"><b>3周目　答弁</b><small>会議録が出てから</small></div>
+      <div class="arr"></div>
+      <div class="box ai"><b>4周目　委員会</b></div>
+      <div class="arr"></div>
+      <div class="box"><b>ここまでできたら、公開の用意へ</b></div>
+    </div>
+    <p class="desc">1種類ずつ通す。1周ごとに、人が画面を見て「よい」と言ってから、次へ進む。ここは、自分のパソコンの中だけでできる。</p>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">手順6</span>インターネット上の用意をする（公開するとき）</h2>
+    <div class="diagram">
+      <div class="box"><b>人が、アカウントを作る</b><small>本番のデータベース（Supabaseなど）・Vercel</small></div>
+      <div class="arr"></div>
+      <div class="box ai"><b>GitHub・データベース・Vercelをつなぐ</b></div>
+      <div class="arr"></div>
+      <div class="box"><b>人が、接続の許可を押す</b><small>鍵（パスワードの類）は、人が自分で保管する</small></div>
+      <div class="arr"></div>
+      <div class="box"><b>人が「本番に入れてよい」「公開してよい」と書く</b><small>その前に、議会事務局へ一言知らせるのがおすすめ</small></div>
+      <div class="arr"></div>
+      <div class="box ai"><b>データを入れて照合し、サイトを出す</b></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">手順7</span>公開サイトが開くことを確かめる</h2>
+    <div class="diagram">
+      <div class="box ai"><b>書くAIが、公開サイトを抜き取って確かめる</b></div>
+      <div class="arr"></div>
+      <div class="box"><b>人が画面を見る</b><small>パソコンとスマートフォンで</small></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <h2><span class="no">手順8</span>検索に載るようにする</h2>
+    <div class="diagram">
+      <div class="box"><b>Google Search Consoleに登録する</b></div>
+      <div class="arr"></div>
+      <div class="box ai"><b>サイトの持ち主だと確かめるためのファイルを、サイトに置く</b><small>人の「公開してよい」のあとで</small></div>
+      <div class="arr"></div>
+      <div class="box"><b>サイトマップ（ページの一覧）を出す</b></div>
+      <div class="arr"></div>
+      <div class="box"><b>Bing Webmaster Toolsに登録する</b><small>Search Consoleから取り込める。</small></div>
+    </div>
+    <p class="desc">登録しても、載るまで数日から数週間かかる。<br>AIの中には、検索に載ったページしか読めないものがある。</p>
+  </div>
+
+  <div class="step">
+    <h3 class="roles-title">人と書くAIの役割</h3>
+    <div class="roles">
+      <div class="role-row">
+        <div class="role-name">人がやる</div>
+        <div class="role-body">
+          <p>作るかどうかを決める／運営者になる</p>
+          <p>アカウントを作る・ログイン／有料プランの契約</p>
+          <p>会議録と委員会記録を保存する</p>
+          <p>許可を押す／鍵を保管する／画面を見る</p>
+          <p>「本番に入れてよい」「公開してよい」と書く</p>
+        </div>
+      </div>
+      <div class="role-row">
+        <div class="role-name ai">書くAIに頼める</div>
+        <div class="role-body">
+          <p>道具を入れる／プログラムを取ってくる・設定する</p>
+          <p>記録を切り分け、要約し、照合して直す</p>
+          <p>練習用のデータベースを動かす</p>
+          <p>「よい」のあとで公開し、動いたかを確かめる</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
