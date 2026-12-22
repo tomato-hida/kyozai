@@ -20,6 +20,22 @@ https://github.com/tomato-hida/kyozai
 |---|---|
 | [mirai-gikai/](mirai-gikai/README.md) | 自分の自治体の「みらい議会」（議会の記録を、読みやすく並べたサイト） |
 
+この教材だけで、まっさらなパソコンが最後まで通るかは、まだ試していません（2026年12月）。つまずいた所があれば、このリポジトリの Issues で教えてください。
+
+## AI が字のまま読むための URL
+
+`mirai-gikai/` の7つです。上から順に、全部読んでください。
+
+```text
+https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/README.md
+https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/01-data-flow.md
+https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/02-placement.md
+https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/03-setup-steps.md
+https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/04-checks.md
+https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/05-roles.md
+https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/06-first-session.md
+```
+
 ## 利用の条件
 
 この教材は [CC BY 4.0](LICENSE) です。自由に使って、直してかまいません。作った人（とまと）の名前と、この教材の URL（https://github.com/tomato-hida/kyozai ）を書いてください。教材に出てくる高山版のプログラムは別の条件（AGPL-3.0）です。
