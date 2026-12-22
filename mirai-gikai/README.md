@@ -13,6 +13,7 @@
 5. [05-roles.md](05-roles.md)：人と AI の役割
 6. [06-first-session.md](06-first-session.md)：見本が動いたあと、会期を1つ通す
 7. [07-box-ai.md](07-box-ai.md)：Muse など、自分の箱の中で作る AI を使うとき
+8. [08-after-publish.md](08-after-publish.md)：公開したあとに、高山版がテンプレートから直した所。要るときに戻ってくる
 
 ## この教材が受け持つ範囲
 

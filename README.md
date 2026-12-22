@@ -28,7 +28,7 @@ README にある「AI が字のまま読むための URL」も、全部開いて
 
 ## AI が字のまま読むための URL
 
-`mirai-gikai/` の8つです。上から順に、全部読んでください。
+`mirai-gikai/` の9つです。上から順に、全部読んでください。
 
 ```text
 https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/README.md
@@ -39,6 +39,7 @@ https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/04-checks.
 https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/05-roles.md
 https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/06-first-session.md
 https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/07-box-ai.md
+https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/08-after-publish.md
 ```
 
 ## 利用の条件
