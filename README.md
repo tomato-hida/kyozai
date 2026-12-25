@@ -62,7 +62,7 @@ https://raw.githubusercontent.com/tomato-hida/kyozai/main/mirai-gikai/08-after-p
 
 ## 利用の条件
 
-この教材は [CC BY 4.0](LICENSE) です。自由に使って、直してかまいません。作った人（とまと）の名前と、この教材の URL（https://github.com/tomato-hida/kyozai ）を書いてください。教材に出てくる高山版のプログラムは別の条件（AGPL-3.0）です。
+この教材は [CC BY 4.0](LICENSE) です。自由に使って、直してかまいません。作った人（とまと）の名前と、この教材の URL（https://github.com/tomato-hida/kyozai ）を書いてください。教材に出てくるプログラムは別の条件です。みらい議会の高山版のプログラムは AGPL-3.0、予算ナビの道具は MIT です。
 
 ## 作った人
 
