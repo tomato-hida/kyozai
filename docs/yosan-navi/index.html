@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>予算ナビの作り方（とまと版）の図</title>
+<meta name="description" content="市の予算を自分で調べて比べられるサイトの作り方を、4つの図で見るページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#26323c;
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+  line-height:1.65;font-size:16px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+.wrap{max-width:920px;margin:0 auto;padding:28px 22px 64px}
+.doc{margin-bottom:88px}
+.doc:last-child{margin-bottom:0}
+.doc-title{font-size:clamp(21px,4.6vw,28px);font-weight:700;line-height:1.4;margin:0}
+.doc-title .sub{margin-left:.7em}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 14px;color:#5f7182;font-size:13.5px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:17px;height:17px;border-radius:4px;border:1.5px solid;flex:none;background:#fff}
+.sw.ai{background:#e2f1e4;border-color:#8fbc9b}
+.sw.tool{background:#fdf3d3;border-color:#dfc26a}
+.sw.cloud{background:#e4eef9;border-color:#9dbfdd}
+.sw.own{border-color:#b6c3cf}
+
+.diagram{max-width:780px;margin:0 auto}
+.box{border:1.5px solid #b6c3cf;border-radius:12px;padding:13px 18px;text-align:center;background:#fff}
+.box b{display:block;font-size:16.5px;font-weight:700;line-height:1.5}
+.box small{display:block;color:#687887;font-size:13.5px;margin-top:2px;line-height:1.55}
+.box.ai{background:#e2f1e4;border-color:#8fbc9b}
+.box.tool{background:#fdf3d3;border-color:#dfc26a}
+.box.cloud{background:#e4eef9;border-color:#9dbfdd}
+
+.arr{height:28px;position:relative}
+.arr::before{content:"";position:absolute;left:50%;top:0;bottom:7px;width:0;border-left:1.5px solid #7d93a6}
+.arr::after{content:"";position:absolute;left:calc(50% - 5px);bottom:1px;
+  border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #7d93a6}
+
+.desc{color:#5f7182;font-size:15px;margin:20px 0 0}
+.note{color:#5f7182;font-size:15px;margin:18px 0 0}
+.page-title{font-size:clamp(23px,5.2vw,32px);font-weight:700;line-height:1.4;margin:0 0 8px}
+.about{display:flex;flex-wrap:wrap;gap:2px 20px;color:#5f7182;font-size:13.5px;margin:0 0 8px;overflow-wrap:anywhere}
+.about a,.toc a,.note a{color:#2f6690}
+.toc{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14.5px;margin:0 0 40px}
+.doc{scroll-margin-top:16px}
+.fig{border-top:1.5px solid #c3d0db;padding:22px 0 30px}
+.tier{border:1.5px solid #b6c3cf;border-radius:14px;padding:16px 18px 18px}
+.tier>h3{text-align:center;font-size:19px;font-weight:700;line-height:1.5;margin:0 0 14px;text-wrap:balance;word-break:auto-phrase}
+
+/* データの流れ：左が資料、右が市への問い合わせ */
+.two{display:grid;grid-template-columns:1fr 200px;gap:0 40px}
+.side{display:flex;flex-direction:column}
+.side .arr{flex:1;height:auto;min-height:28px}
+
+/* はじめに調べること */
+.asks{display:grid;gap:14px}
+.asks .tier{padding:12px 18px 14px;background:#f6f8fa;border-color:#dbe3ea}
+.asks .tier>h3{font-size:16.5px;margin:0 0 8px}
+.ans{display:grid;grid-template-columns:1fr 1fr}
+.ans>div{padding:0 16px 0 0;font-size:14.5px;line-height:1.65}
+.ans>div+div{padding:0 0 0 16px;border-left:1.5px solid #dbe3ea}
+.ans span,.st .who{display:block;color:#5f7182;font-size:12.5px;line-height:1.5}
+.ans>div,.st .box,.mark,.early,.desc,.note{word-break:auto-phrase}
+
+/* 作る順番 */
+.steps{list-style:none;margin:0;padding:0}
+.st{position:relative;padding:0 124px 28px 0}
+.st:last-child{padding-bottom:0}
+.card{display:grid;grid-template-columns:112px 1fr 1fr 148px;gap:8px;align-items:stretch;
+  border:1.5px solid #b6c3cf;border-radius:12px;padding:8px}
+.st h3{margin:0;padding:0 2px 0 6px;font-size:15.5px;line-height:1.45;font-weight:700;align-self:center;word-break:auto-phrase}
+.st h3 .no{display:block;font-size:20px;line-height:1.3}
+.st .box{text-align:left;padding:8px 12px;font-size:14.5px;line-height:1.55}
+.mark{align-self:center;font-size:13.5px;line-height:1.55;padding:0 4px}
+.st>.arr{position:absolute;left:0;right:124px;bottom:0}
+/* 8から1へ戻る線 */
+.st.on::after{content:"";position:absolute;right:8px;top:0;bottom:0;border-right:1.5px solid #7d93a6}
+.st.from1::after{top:44px;width:108px;border-top:1.5px solid #7d93a6;border-radius:0 8px 0 0}
+.st.from1::before{content:"";position:absolute;right:115px;top:39.75px;
+  border-top:5px solid transparent;border-bottom:5px solid transparent;border-right:8px solid #7d93a6}
+.st.to8::after{bottom:auto;height:44px;width:116px;border-bottom:1.5px solid #7d93a6;border-radius:0 0 8px 0}
+.nb{white-space:nowrap}
+.early{position:absolute;right:20px;top:0;width:92px;font-size:13.5px;line-height:1.6;font-weight:700}
+@media(max-width:640px){
+  .two{grid-template-columns:1fr 104px;gap:0 12px}
+  .two .box{padding:11px 9px}
+  .two .box b{font-size:15px}
+  .two .box small{font-size:12.5px}
+  .tier{padding:14px 12px}
+  .ans{grid-template-columns:1fr}
+  .ans>div{padding:0}
+  .ans>div+div{padding:8px 0 0;margin-top:8px;border-left:none;border-top:1.5px solid #dbe3ea}
+  .st{padding-right:44px}
+  .st>.arr{right:44px}
+  .card{grid-template-columns:1fr}
+  .st h3 .no{display:inline;margin-right:.6em}
+  .st.from1::after{width:28px;top:24px}
+  .st.from1::before{right:35px;top:19.75px}
+  .st.to8::after{width:36px;height:24px}
+  .early{writing-mode:vertical-rl;width:auto;right:14px;white-space:nowrap;font-size:13px}
+}
+.box b,.box small{text-wrap:balance;word-break:auto-phrase}
+@media print{
+  .wrap{max-width:none}
+  .doc{page-break-before:always}
+  .doc:first-child{page-break-before:auto}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1 class="page-title">予算ナビの作り方（とまと版）</h1>
+<p class="about"><span>AI に読ませる教材：<a href="https://github.com/tomato-hida/kyozai/blob/main/yosan-navi/README.md">yosan-navi/README.md</a></span><span>見本：<a href="https://tomato-hida.github.io/yosan-navi-takayama/">予算ナビ＠高山市</a></span><span>作った人：とまと</span><span>利用の条件：<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span></p>
+<p class="about"><span>ほかの図：<a href="../">みらい議会の作り方（とまと版）の図</a></span></p>
+<nav class="toc" aria-label="目次"><a href="#dekiru">できるもの</a><a href="#flow">データの流れ</a><a href="#shiraberu">はじめに調べること</a><a href="#steps">作る順番</a></nav>
+
+<section class="doc" id="dekiru" aria-labelledby="dekiru-t">
+  <h2 class="doc-title" id="dekiru-t">できるもの</h2>
+  <div class="legend">
+    <span><i class="sw cloud"></i>インターネット上（クラウド）</span>
+  </div>
+  <div class="fig">
+    <div class="diagram">
+      <div class="tier">
+        <h3>見本：予算ナビ＠高山市（高山版）</h3>
+        <div class="box cloud"><b>町の絵</b><small>1万円に置きかえた絵</small></div>
+        <div class="arr"></div>
+        <div class="box cloud"><b>建物</b></div>
+        <div class="arr"></div>
+        <div class="box cloud"><b>事業</b><small>事業ごとの額と財源<br>高山市の令和8年度は、一般会計で306事業</small></div>
+      </div>
+      <div class="arr"></div>
+      <div class="box cloud"><b>もとの資料</b><small>市のページ</small></div>
+    </div>
+    <p class="desc">絵にしたのは一部の事業だけ。残りの事業へは、「そのほか」の一覧から行ける。</p>
+    <p class="note">※ 作ったのは、まだ高山市だけ。ほかの市では試していない。</p>
+  </div>
+</section>
+
+<section class="doc" id="flow" aria-labelledby="flow-t">
+  <h2 class="doc-title" id="flow-t">データの流れ</h2>
+  <div class="legend">
+    <span><i class="sw ai"></i>AI</span>
+    <span><i class="sw tool"></i>道具</span>
+    <span><i class="sw cloud"></i>インターネット上（クラウド）</span>
+    <span><i class="sw own"></i>自分のパソコン・人など</span>
+  </div>
+  <div class="fig">
+    <div class="diagram">
+      <div class="two">
+        <div>
+          <div class="box cloud"><b>市のサイトのPDF</b><small>高山市では、事業シートと予算書</small></div>
+          <div class="arr"></div>
+          <div class="box ai"><b>AIが、1つずつ間をあけて落とす</b><small>人が、落としてよいと言ってから</small></div>
+          <div class="arr"></div>
+          <div class="box tool"><b>道具で取り出して、表にする</b><small>その市のPDFに合わせて作る</small></div>
+          <div class="arr"></div>
+          <div class="box tool"><b>検算する</b><small>合わないものは、消さずに一覧にする</small></div>
+          <div class="arr"></div>
+          <div class="box tool"><b>ページを書き出す</b><small>高山版の道具を手本に、その市の形に直す</small></div>
+          <div class="arr"></div>
+          <div class="box ai"><b>別のAIに読み直させる</b><small>指摘を1つずつ資料で確かめる</small></div>
+        </div>
+        <div class="side">
+          <div class="box"><b>市に聞く</b><small>早めに、財政の担当課に、載せてよい範囲を聞く</small></div>
+          <div class="arr"></div>
+          <div class="box"><b>市の返事</b><small>返事に合わせて作る</small></div>
+        </div>
+        <div class="arr"></div>
+        <div class="arr"></div>
+      </div>
+      <div class="box"><b>人が、中身を見て、公開すると決める</b></div>
+      <div class="arr"></div>
+      <div class="box cloud"><b>GitHubに置いて公開</b></div>
+    </div>
+    <p class="note">※ 高山版のソースコードに、PDFからデータを取り出す道具と、検算の道具は入っていない。</p>
+  </div>
+</section>
+
+<section class="doc" id="shiraberu" aria-labelledby="shiraberu-t">
+  <h2 class="doc-title" id="shiraberu-t">はじめに調べること</h2>
+  <div class="legend">
+    <span><i class="sw ai"></i>AIがやる</span>
+    <span><i class="sw own"></i>人がやる</span>
+  </div>
+  <div class="fig">
+    <div class="diagram">
+      <div class="box ai"><b>AIが、作り始める前に、4つを調べる</b></div>
+      <div class="arr"></div>
+      <div class="asks">
+        <div class="tier"><h3>1　事業ごとの額が載った資料があるか</h3><div class="ans"><div><span>高山市ではこうだった</span>「事業シート」が課ごとのPDFで公開されていた。一般会計で306事業</div><div><span>無いときの見込み（試していない）</span>予算書だけなら、款・項・目までの額と内訳。事業のページは作れない</div></div></div>
+        <div class="tier"><h3>2　予算書のPDFがあり、字が文字で取れるか</h3><div class="ans"><div><span>高山市ではこうだった</span>取れた。1字ずつの位置と罫線を道具で読み、表に戻した</div><div><span>無いときの見込み（試していない）</span>この教材の進め方は使えない。そこで止まって、人に報告する</div></div></div>
+        <div class="tier"><h3>3　財源が事業ごとに分かるか</h3><div class="ans"><div><span>高山市ではこうだった</span>事業シートに国費・県費・その他・一般財源の額があった</div><div><span>無いときの見込み（試していない）</span>何に使うかだけを出し、財源は、分かる区分までにする</div></div></div>
+        <div class="tier"><h3>4　市のサイトの利用の決まり</h3><div class="ans"><div><span>高山市ではこうだった</span>「無断での利用はお断り」とあったので、担当課に聞いた</div><div><span>無いときの見込み（試していない）</span>はっきりしないときは、手元で調べるところまで。公開は返事を待つ</div></div></div>
+      </div>
+      <div class="arr"></div>
+      <div class="box ai"><b>AIが、人に報告して、止まる</b><small>「作れる」「ここまでなら作れる」「分からない」を分けて書く</small></div>
+      <div class="arr"></div>
+      <div class="box"><b>人がよいと言ってから、作り始める</b></div>
+    </div>
+    <p class="desc">作れるかは、ここでほぼ決まる。「こうだった」は、どれも高山市の令和8年度の話。</p>
+  </div>
+</section>
+
+<section class="doc" id="steps" aria-labelledby="steps-t">
+  <h2 class="doc-title" id="steps-t">作る順番</h2>
+  <div class="legend">
+    <span><i class="sw own"></i>人がやる</span>
+    <span><i class="sw ai"></i>AIがやる</span>
+  </div>
+  <div class="fig">
+    <ol class="steps">
+      <li class="st on from1"><div class="card"><h3><span class="no">1</span>資料を集める</h3><div class="box"><span class="who">人</span>落としてよいと言う</div><div class="box ai"><span class="who">AI</span>1つずつ間をあけて落とし、住所と日時を記録する</div><div class="mark"><span class="who">できた印</span>資料の一覧がある</div></div><div class="arr"></div></li>
+      <li class="st on"><div class="card"><h3><span class="no">2</span>表にする</h3><div class="box"><span class="who">人</span>数枚を、紙の<span class="nb">見た目と</span>くらべる</div><div class="box ai"><span class="who">AI</span>道具で取り出す。数字を打ち込まない</div><div class="mark"><span class="who">できた印</span>事業の数と欄が、資料と合う</div></div><div class="arr"></div></li>
+      <li class="st on"><div class="card"><h3><span class="no">3</span>検算する</h3><div class="box"><span class="who">人</span>合わないものの扱いを決める</div><div class="box ai"><span class="who">AI</span>決まりで照らし、一覧にする</div><div class="mark"><span class="who">できた印</span>合わないものの全部に、わけか「分からない」が書いてある</div></div><p class="early" style="margin:0">8は早めに。1のころに聞けば、返事に合わせて作れる</p><div class="arr"></div></li>
+      <li class="st on"><div class="card"><h3><span class="no">4</span>分け方を決める</h3><div class="box"><span class="who">人</span>どう見せるかを選ぶ</div><div class="box ai"><span class="who">AI</span>市の資料にある区分で案を出す</div><div class="mark"><span class="who">できた印</span>どの事業がどこに入るか、全部決まっている</div></div><div class="arr"></div></li>
+      <li class="st on"><div class="card"><h3><span class="no">5</span>絵と言葉</h3><div class="box"><span class="who">人</span>見て、分かるかを言う</div><div class="box ai"><span class="who">AI</span>図と説明の文を作る</div><div class="mark"><span class="who">できた印</span>根拠の無い文が無い</div></div><div class="arr"></div></li>
+      <li class="st on"><div class="card"><h3><span class="no">6</span>ページを書き出す</h3><div class="box"><span class="who">人</span>自分のスマホで見る</div><div class="box ai"><span class="who">AI</span>データからページを作り、画面の数字をデータと照らす</div><div class="mark"><span class="who">できた印</span>数字の違いと、開けないリンクが0</div></div><div class="arr"></div></li>
+      <li class="st on"><div class="card"><h3><span class="no">7</span>別のAIに読み直させる</h3><div class="box"><span class="who">人</span>迷ったものを決める</div><div class="box ai"><span class="who">AI</span>指摘を1つずつ資料で確かめ、採るかを決める</div><div class="mark"><span class="who">できた印</span>指摘の全部に答えがある</div></div><div class="arr"></div></li>
+      <li class="st on to8"><div class="card"><h3><span class="no">8</span>市に聞く</h3><div class="box"><span class="who">人</span>財政の担当課に、載せてよい範囲を聞く</div><div class="box ai"><span class="who">AI</span>聞く文の下書きを作る</div><div class="mark"><span class="who">できた印</span>返事が手元にある</div></div><div class="arr"></div></li>
+      <li class="st"><div class="card"><h3><span class="no">9</span>公開する</h3><div class="box"><span class="who">人</span>中身を見て、公開すると決める</div><div class="box ai"><span class="who">AI</span>氏名、メール、鍵、パソコンの場所が無いか<span class="nb">さがす</span></div><div class="mark"><span class="who">できた印</span>出たページが、手元と同じ</div></div><div class="arr"></div></li>
+      <li class="st"><div class="card"><h3><span class="no">10</span>知らせる</h3><div class="box"><span class="who">人</span>知らせる先を決める</div><div class="box ai"><span class="who">AI</span>紹介の文の案を作る</div><div class="mark"><span class="who">できた印</span>公式でないことと、まちがいの知らせ先がある</div></div></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
