@@ -4,6 +4,8 @@
 
 市の予算が何に、どれだけ配分されているかを、自分で調べて比べられるサイトの作り方です。読むのは AI です。人には、相手に合わせて短く説明してください。
 
+人が見る図：https://tomato-hida.github.io/kyozai/yosan-navi/
+
 ## 1. できるもの
 
 - 見本：[予算ナビ＠高山市](https://tomato-hida.github.io/yosan-navi-takayama/)（以下「高山版」）。1万円に置きかえた町の絵から、事業ごとの額、財源、もとの資料までたどれます。

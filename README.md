@@ -4,6 +4,8 @@
 
 人が見る図（データの流れ、置き場所、進め方、順番）：https://tomato-hida.github.io/kyozai/
 
+人が見る図（予算ナビ）：https://tomato-hida.github.io/kyozai/yosan-navi/
+
 ## 使い方
 
 書く AI（Claude Code など）に、次の文を貼ります。`○○市` は自分の自治体に書き換えてください。
