@@ -155,6 +155,8 @@ body{margin:0;background:#fff;color:#26323c;
     <div class="diagram">
       <div class="two">
         <div>
+          <div class="box ai"><b>AIが、先にrobots.txtと利用の決まりを読む</b></div>
+          <div class="arr"></div>
           <div class="box cloud"><b>市のサイトのPDF</b><small>高山市では、事業シートと予算書</small></div>
           <div class="arr"></div>
           <div class="box ai"><b>AIが、1つずつ間をあけて落とす</b><small>人が、落としてよいと言ってから</small></div>
@@ -191,16 +193,17 @@ body{margin:0;background:#fff;color:#26323c;
   </div>
   <div class="fig">
     <div class="diagram">
-      <div class="box ai"><b>AIが、作り始める前に、4つを調べる</b></div>
+      <div class="box ai"><b>AIが、作り始める前に、5つを調べる</b></div>
       <div class="arr"></div>
       <div class="asks">
-        <div class="tier"><h3>1　事業ごとの額が載った資料があるか</h3><div class="ans"><div><span>高山市ではこうだった</span>「事業シート」が課ごとのPDFで公開されていた。一般会計で306事業</div><div><span>無いときの見込み（試していない）</span>予算書だけなら、款・項・目までの額と内訳。事業のページは作れない</div></div></div>
+        <div class="tier"><h3>1　事業ごとの額が載った資料があるか</h3><div class="ans"><div><span>高山市ではこうだった</span>「事業シート」が課ごとのPDFで公開されていた。一般会計で306事業</div><div><span>無いときの見込み（試していない）</span>予算書の説明の欄に名前と額があれば、款から経費まで。「何のお金か」の文は薄くなる</div></div></div>
         <div class="tier"><h3>2　予算書のPDFがあり、字が文字で取れるか</h3><div class="ans"><div><span>高山市ではこうだった</span>取れた。1字ずつの位置と罫線を道具で読み、表に戻した</div><div><span>無いときの見込み（試していない）</span>この教材の進め方は使えない。そこで止まって、人に報告する</div></div></div>
-        <div class="tier"><h3>3　財源が事業ごとに分かるか</h3><div class="ans"><div><span>高山市ではこうだった</span>事業シートに国費・県費・その他・一般財源の額があった</div><div><span>無いときの見込み（試していない）</span>何に使うかだけを出し、財源は、分かる区分までにする</div></div></div>
-        <div class="tier"><h3>4　市のサイトの利用の決まり</h3><div class="ans"><div><span>高山市ではこうだった</span>「無断での利用はお断り」とあったので、担当課に聞いた</div><div><span>無いときの見込み（試していない）</span>はっきりしないときは、手元で調べるところまで。公開は返事を待つ</div></div></div>
+        <div class="tier"><h3>3　予算書の説明の欄に、事業や経費の名前と額があるか</h3><div class="ans"><div><span>高山市ではこうだった</span>事業ごとに読める所と、読めない所があった。事業シートを主にした</div><div><span>無いときの見込み（試していない）</span>事業ごとの資料も無ければ、款・項・目までの額と内訳。事業のページは作れない</div></div></div>
+        <div class="tier"><h3>4　財源が事業ごとに分かるか</h3><div class="ans"><div><span>高山市ではこうだった</span>事業シートに国費・県費・その他・一般財源の額があった</div><div><span>無いときの見込み（試していない）</span>何に使うかだけを出し、財源は、分かる区分までにする</div></div></div>
+        <div class="tier"><h3>5　市のサイトの利用の決まり</h3><div class="ans"><div><span>高山市ではこうだった</span>「無断での利用はお断り」とあったので、担当課に聞いた</div><div><span>無いときの見込み（試していない）</span>はっきりしないときは、手元で調べるところまで。公開は返事を待つ</div></div></div>
       </div>
       <div class="arr"></div>
-      <div class="box ai"><b>AIが、人に報告して、止まる</b><small>「作れる」「ここまでなら作れる」「分からない」を分けて書く</small></div>
+      <div class="box ai"><b>AIが、人に報告して、止まる</b><small>どの型に近いかを先に言う：<span class="nb">全事業シート型</span>・<span class="nb">主要事業型</span>・<span class="nb">予算書説明欄型</span><br>「作れる」「ここまでなら作れる」「分からない」を分けて書く</small></div>
       <div class="arr"></div>
       <div class="box"><b>人がよいと言ってから、作り始める</b></div>
     </div>
