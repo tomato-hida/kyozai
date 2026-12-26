@@ -37,6 +37,8 @@ https://github.com/tomato-hida/kyozai/blob/main/yosan-navi/README.md
 読めなかったら、読んだことにせず、読めないと言ってください。
 ```
 
+市の予算のページの URL が分かれば、一緒に貼ってください。AI が資料を見つけやすくなります。
+
 ## 入っている教材
 
 | フォルダ | 何を作るか |
